@@ -1,0 +1,12 @@
+config SEC_GTS7XL_PROJECT
+	default n
+	bool "Samsung GTS7XL Project"
+	help
+	  Support for Samsung GTS7XL Project
+
+config MACH_GTS7XL_KOR_OPEN
+	default n
+	bool "Samsung GTS7XL KOR OPEN"
+	help
+	  Support for Samsung GTS7XL KOR OPEN device.
+
