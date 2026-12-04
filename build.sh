@@ -47,6 +47,9 @@ download_toolchains(){
     fi
 }
 
+# fix for libtinfo issue
+# sudo ln -sf /usr/lib/x86_64-linux-gnu/libtinfo.so.6 /usr/lib/x86_64-linux-gnu/libtinfo.so.5 && sudo ldconfig
+
 # build options for the kernel
 BUILD_OPTIONS=(
     -C "${KERNEL_ROOT}"
