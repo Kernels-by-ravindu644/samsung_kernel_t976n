@@ -88,7 +88,7 @@ build_boot_img(){
 # build an odin-flashable tar out from the packed boot.img
 build_tar(){
     cd "${KERNEL_ROOT}/dist"
-    tar -cvf "SM-T976N-kernel-${BUILD_VERSION}.tar" boot.img && \
+    tar -cvf "SM-T976N-BakaSU-SuSFS-${BUILD_VERSION}.tar" boot.img && \
         echo -e "\n[INFO]: TAR BUILT SUCCESSFULLY..!\n"
     cd "${KERNEL_ROOT}"
 }
