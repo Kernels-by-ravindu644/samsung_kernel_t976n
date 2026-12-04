@@ -57,6 +57,7 @@ BUILD_OPTIONS=(
     LOCALVERSION=
 )
 
+# compile the kernel
 build_kernel(){
     # cleanup
     # make "${BUILD_OPTIONS[@]}" clean && make "${BUILD_OPTIONS[@]}" mrproper
@@ -74,5 +75,25 @@ build_kernel(){
     cp "${KERNEL_ROOT}/out/arch/arm64/boot/Image" "${KERNEL_ROOT}/dist/Image"
 }
 
+# build boot.img out from the compiled kernel
+build_boot_img(){
+    local work="${KERNEL_ROOT}/out/bootimg" mb="${KERNEL_ROOT}/prebuilts/magiskboot"
+    rm -rf "${work}" && mkdir -p "${work}" && cd "${work}"
+    "${mb}" unpack -n "${KERNEL_ROOT}/prebuilts/boot.img"
+    cp "${KERNEL_ROOT}/dist/Image" kernel
+    "${mb}" repack "${KERNEL_ROOT}/prebuilts/boot.img" "${KERNEL_ROOT}/dist/boot.img"
+    cd "${KERNEL_ROOT}" && rm -rf "${work}"
+}
+
+# build an odin-flashable tar out from the packed boot.img
+build_tar(){
+    cd "${KERNEL_ROOT}/dist"
+    tar -cvf "SM-T976N-kernel-${BUILD_VERSION}.tar" boot.img && \
+        echo -e "\n[INFO]: TAR BUILT SUCCESSFULLY..!\n"
+    cd "${KERNEL_ROOT}"
+}
+
 download_toolchains
 build_kernel
+build_boot_img
+build_tar
